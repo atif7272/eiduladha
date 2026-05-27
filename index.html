@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eid ul Adha Mubarak</title>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Poppins:wght@300;400;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --gold: #c9952c;
+            --gold-light: #f5d882;
+            --gold-dark: #9b7117;
+            --emerald: #1a8a4a;
+            --emerald-light: #d4f0e0;
+            --emerald-dark: #0e5c30;
+            --cream: #fefaf2;
+            --cream-dark: #f5edda;
+            --warm-white: #fffdf8;
+            --dark-text: #2c2416;
+            --soft-text: #5c4e38;
+            --muted-text: #8a7d6b;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--warm-white);
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: var(--dark-text);
+        }
+
+        /* ── Floating Particles ── */
+        .particle {
+            position: fixed;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 1;
+            animation: floatUp var(--dur, 8s) ease-in infinite;
+            opacity: 0;
+        }
+
+        @keyframes floatUp {
+            0% { opacity: 0; transform: translateY(100vh) rotate(0deg) scale(0); }
+            20% { opacity: 0.6; transform: translateY(60vh) rotate(90deg) scale(1); }
+            80% { opacity: 0.3; transform: translateY(10vh) rotate(270deg) scale(0.6); }
+            100% { opacity: 0; transform: translateY(-10vh) rotate(360deg) scale(0); }
+        }
+
+        /* ── Geometric Pattern Background ── */
+        .pattern-bg {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.03;
+            background-image:
+                radial-gradient(circle at 25% 25%, var(--gold) 1px, transparent 1px),
+                radial-gradient(circle at 75% 75%, var(--emerald) 1px, transparent 1px);
+            background-size: 60px 60px;
+        }
+
+        /* ── Main Container ── */
+        .page-wrapper {
+            position: relative;
+            z-index: 2;
+            min-height: 100vh;
+        }
+
+        /* ── Hero Section ── */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 2rem;
+            position: relative;
+            background:
+                radial-gradient(ellipse at 50% 0%, rgba(26,138,74,0.08) 0%, transparent 50%),
+                radial-gradient(ellipse at 20% 80%, rgba(201,149,44,0.06) 0%, transparent 40%),
+                radial-gradient(ellipse at 80% 80%, rgba(201,149,44,0.06) 0%, transparent 40%),
+                linear-gradient(180deg, var(--cream) 0%, var(--warm-white) 100%);
+        }
+
+        /* ── Crescent & Mosque ── */
+        .hero-art {
+            position: relative;
+            width: 280px;
+            height: 280px;
+            margin-bottom: 2rem;
+            animation: fadeInScale 1.5s ease-out forwards;
+        }
+
+        .crescent-outer {
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 180px; height: 180px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--gold-light), var(--gold));
+            box-shadow: 0 10px 40px rgba(201,149,44,0.25), 0 0 80px rgba(201,149,44,0.1);
+        }
+
+        .crescent-inner {
+            position: absolute;
+            top: 50%; left: 40%;
+            transform: translate(-50%, -50%);
+            width: 150px; height: 150px;
+            border-radius: 50%;
+            background: var(--cream);
+        }
+
+        .hero-star {
+            position: absolute;
+            color: var(--gold);
+            font-size: 2rem;
+            top: 38%;
+            left: 58%;
+            animation: glow 2s ease-in-out infinite;
+            filter: drop-shadow(0 0 8px rgba(201,149,44,0.5));
+        }
+
+        @keyframes glow {
+            0%, 100% { filter: drop-shadow(0 0 8px rgba(201,149,44,0.3)); transform: scale(1); }
+            50% { filter: drop-shadow(0 0 16px rgba(201,149,44,0.6)); transform: scale(1.1); }
+        }
+
+        .mosque-silhouette {
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 260px;
+            text-align: center;
+        }
+
+        .mosque-silhouette svg {
+            width: 260px;
+            height: 80px;
+            fill: rgba(26,138,74,0.1);
+        }
+
+        @keyframes fadeInScale {
+            from { opacity: 0; transform: scale(0.7); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* ── Greeting Text ── */
+        .arabic-greeting {
+            font-family: 'Amiri', serif;
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            color: var(--emerald-dark);
+            margin-bottom: 0.5rem;
+            animation: slideUp 1s ease-out 0.3s both;
+            direction: rtl;
+        }
+
+        .main-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.8rem, 7vw, 5rem);
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--gold-dark), var(--gold), var(--gold-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+            animation: slideUp 1s ease-out 0.5s both;
+            line-height: 1.2;
+        }
+
+        .subtitle {
+            font-size: clamp(1rem, 2.5vw, 1.4rem);
+            font-weight: 300;
+            color: var(--muted-text);
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            animation: slideUp 1s ease-out 0.7s both;
+            margin-bottom: 2rem;
+        }
+
+        .hijri-date {
+            font-size: 0.95rem;
+            color: var(--emerald);
+            opacity: 0.8;
+            letter-spacing: 3px;
+            animation: slideUp 1s ease-out 0.9s both;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        .scroll-indicator svg {
+            width: 30px;
+            height: 30px;
+            stroke: var(--gold);
+            opacity: 0.5;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(12px); }
+        }
+
+        /* ── Divider ── */
+        .section-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            padding: 1rem 0;
+        }
+
+        .divider-line {
+            width: 80px;
+            height: 1px;
+            background: linear-gradient(to right, transparent, var(--gold), transparent);
+        }
+
+        .divider-icon {
+            color: var(--gold);
+            font-size: 1.2rem;
+        }
+
+        /* ── Personal Wish Section ── */
+        .wish-section {
+            padding: 4rem 2rem;
+            text-align: center;
+            background: linear-gradient(180deg, var(--warm-white), var(--cream), var(--warm-white));
+        }
+
+        .wish-card {
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 3rem 2.5rem;
+            background: linear-gradient(145deg, #ffffff, var(--cream));
+            border: 1px solid rgba(201,149,44,0.2);
+            border-radius: 24px;
+            box-shadow: 0 20px 60px rgba(201,149,44,0.08), 0 4px 20px rgba(0,0,0,0.03);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .wish-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--emerald), var(--gold), var(--emerald));
+            border-radius: 24px 24px 0 0;
+        }
+
+        .corner-ornament {
+            position: absolute;
+            width: 70px; height: 70px;
+            opacity: 0.12;
+        }
+
+        .corner-ornament.tl { top: 12px; left: 12px; }
+        .corner-ornament.tr { top: 12px; right: 12px; transform: scaleX(-1); }
+        .corner-ornament.bl { bottom: 12px; left: 12px; transform: scaleY(-1); }
+        .corner-ornament.br { bottom: 12px; right: 12px; transform: scale(-1); }
+
+        .corner-ornament svg {
+            width: 100%; height: 100%;
+            stroke: var(--gold);
+            fill: none;
+            stroke-width: 1.5;
+        }
+
+        .dear-label {
+            font-size: 1rem;
+            color: var(--muted-text);
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            margin-bottom: 0.5rem;
+        }
+
+        /* ══════════════════════════════════════
+           EDIT RECIPIENT NAME HERE
+           Change the name in the HTML below
+           ══════════════════════════════════════ */
+        .recipient-name {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 5vw, 3rem);
+            font-weight: 700;
+            color: var(--emerald-dark);
+            margin-bottom: 1.5rem;
+        }
+
+        .wish-message {
+            font-size: 1.1rem;
+            line-height: 1.9;
+            color: var(--soft-text);
+            font-weight: 300;
+            max-width: 550px;
+            margin: 0 auto;
+        }
+
+        .wish-message strong {
+            color: var(--emerald-dark);
+            font-weight: 600;
+        }
+
+        /* ── Quran Section ── */
+        .quran-section {
+            padding: 4rem 2rem 5rem;
+            background: linear-gradient(180deg, var(--warm-white), #f7f9f5, var(--warm-white));
+        }
+
+        .quran-heading {
+            text-align: center;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            color: var(--emerald);
+            margin-bottom: 3rem;
+            font-weight: 600;
+        }
+
+        .ayat-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 2.5rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .ayat-card {
+            padding: 2.5rem 2rem;
+            border-radius: 20px;
+            position: relative;
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            overflow: hidden;
+        }
+
+        .ayat-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .ayat-card:nth-child(1) {
+            background: linear-gradient(135deg, #e8f5ec, #f3faf5);
+            border: 1px solid rgba(26,138,74,0.15);
+            box-shadow: 0 8px 30px rgba(26,138,74,0.06);
+        }
+
+        .ayat-card:nth-child(2) {
+            background: linear-gradient(135deg, #fef8eb, #fffdf5);
+            border: 1px solid rgba(201,149,44,0.2);
+            box-shadow: 0 8px 30px rgba(201,149,44,0.06);
+        }
+
+        .ayat-card:nth-child(3) {
+            background: linear-gradient(135deg, #eef3fb, #f5f8fd);
+            border: 1px solid rgba(100,130,200,0.15);
+            box-shadow: 0 8px 30px rgba(100,130,200,0.06);
+        }
+
+        .ayat-number {
+            position: absolute;
+            top: 1.2rem; right: 1.5rem;
+            width: 38px; height: 38px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--gold-dark);
+            border: 1.5px solid rgba(201,149,44,0.3);
+            border-radius: 50%;
+            background: rgba(255,255,255,0.6);
+        }
+
+        .ayat-arabic {
+            font-family: 'Amiri', serif;
+            font-size: clamp(1.5rem, 4vw, 2.2rem);
+            color: var(--dark-text);
+            text-align: right;
+            direction: rtl;
+            line-height: 2;
+            margin-bottom: 1.2rem;
+        }
+
+        .ayat-translation {
+            font-size: 1rem;
+            line-height: 1.8;
+            color: var(--soft-text);
+            font-style: italic;
+            font-weight: 300;
+            border-left: 3px solid var(--gold);
+            padding-left: 1.2rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .ayat-reference {
+            font-size: 0.8rem;
+            color: var(--emerald);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        /* ── Dua Section ── */
+        .dua-section {
+            padding: 3rem 2rem 4rem;
+            text-align: center;
+            background: radial-gradient(ellipse at 50% 50%, rgba(201,149,44,0.04) 0%, transparent 70%);
+        }
+
+        .dua-card {
+            max-width: 650px;
+            margin: 0 auto;
+            padding: 2.5rem 2rem;
+            border: 1px solid rgba(26,138,74,0.12);
+            border-radius: 20px;
+            background: linear-gradient(145deg, #f3faf5, #fefaf2);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.03);
+        }
+
+        .dua-label {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            color: var(--emerald);
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+        }
+
+        .dua-text {
+            font-family: 'Amiri', serif;
+            font-size: clamp(1.3rem, 3.5vw, 1.8rem);
+            color: var(--dark-text);
+            direction: rtl;
+            line-height: 2.2;
+            margin-bottom: 1rem;
+        }
+
+        .dua-meaning {
+            font-size: 0.95rem;
+            color: var(--muted-text);
+            font-style: italic;
+        }
+
+        /* ── Footer ── */
+        .footer {
+            padding: 3rem 2rem 4rem;
+            text-align: center;
+            background: linear-gradient(180deg, var(--warm-white), var(--cream));
+            border-top: 1px solid rgba(201,149,44,0.1);
+        }
+
+        .from-label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            color: var(--muted-text);
+            margin-bottom: 0.8rem;
+        }
+
+        .sender-name {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.8rem, 4vw, 2.8rem);
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--emerald-dark), var(--emerald));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-wish {
+            font-size: 0.9rem;
+            color: var(--muted-text);
+            letter-spacing: 2px;
+        }
+
+        .footer-wish span {
+            color: var(--gold);
+        }
+
+        /* ── Scroll Animations ── */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ── Responsive ── */
+        @media (max-width: 600px) {
+            .wish-card { padding: 2rem 1.5rem; }
+            .ayat-card { padding: 2rem 1.5rem; }
+            .hero-art { width: 220px; height: 220px; }
+            .crescent-outer { width: 140px; height: 140px; }
+            .crescent-inner { width: 115px; height: 115px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Pattern Background -->
+    <div class="pattern-bg"></div>
+
+    <!-- Floating Particles -->
+    <div id="particles"></div>
+
+    <div class="page-wrapper">
+
+        <!-- ═══════════════════════════════════
+             HERO SECTION
+             ═══════════════════════════════════ -->
+        <section class="hero">
+            <div class="hero-art">
+                <div class="crescent-outer"></div>
+                <div class="crescent-inner"></div>
+                <div class="hero-star">&#10022;</div>
+                <div class="mosque-silhouette">
+                    <svg viewBox="0 0 260 80" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M0,80 L0,55 Q10,55 15,50 L15,40 Q15,30 20,25 Q25,20 30,25 Q35,30 35,40 L35,50 Q40,55 50,55 L50,65 L55,65 L55,45 Q55,35 60,28 Q65,22 70,28 Q75,35 75,45 L75,65 L80,65 L80,55 Q85,50 90,50 L90,45
+                        Q100,20 110,10 Q120,0 130,0 Q140,0 150,10 Q160,20 170,45
+                        L170,50 Q175,50 180,55 L180,65 L185,65 L185,45 Q185,35 190,28 Q195,22 200,28 Q205,35 205,45 L205,65 L210,65 L210,55 Q220,55 225,50 L225,40 Q225,30 230,25 Q235,20 240,25 Q245,30 245,40 L245,50 Q250,55 260,55 L260,80 Z" />
+                        <circle cx="130" cy="22" r="6" />
+                        <circle cx="130" cy="22" r="10" fill="none" stroke="currentColor" stroke-width="0.5" opacity="0.3" />
+                    </svg>
+                </div>
+            </div>
+
+            <div class="arabic-greeting">عيد الأضحى مبارك</div>
+            <h1 class="main-title">Eid ul Adha<br>Mubarak</h1>
+            <p class="subtitle">Festival of Sacrifice</p>
+            <p class="hijri-date">Dhul Hijjah 1447 AH</p>
+
+            <div class="scroll-indicator">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round">
+                    <path d="M12 5v14M19 12l-7 7-7-7"/>
+                </svg>
+            </div>
+        </section>
+
+        <!-- ═══════════════════════════════════
+             PERSONAL WISH
+             ═══════════════════════════════════ -->
+        <section class="wish-section">
+            <div class="wish-card reveal">
+
+                <div class="corner-ornament tl"><svg viewBox="0 0 60 60"><path d="M5,5 Q5,30 30,30 Q5,30 5,55"/><path d="M10,5 Q10,25 30,25"/><path d="M5,10 Q25,10 25,30"/></svg></div>
+                <div class="corner-ornament tr"><svg viewBox="0 0 60 60"><path d="M5,5 Q5,30 30,30 Q5,30 5,55"/><path d="M10,5 Q10,25 30,25"/><path d="M5,10 Q25,10 25,30"/></svg></div>
+                <div class="corner-ornament bl"><svg viewBox="0 0 60 60"><path d="M5,5 Q5,30 30,30 Q5,30 5,55"/><path d="M10,5 Q10,25 30,25"/><path d="M5,10 Q25,10 25,30"/></svg></div>
+                <div class="corner-ornament br"><svg viewBox="0 0 60 60"><path d="M5,5 Q5,30 30,30 Q5,30 5,55"/><path d="M10,5 Q10,25 30,25"/><path d="M5,10 Q25,10 25,30"/></svg></div>
+
+                <p class="dear-label">Batch B </p>
+
+                <!-- ╔══════════════════════════════════════════════════╗
+                     ║  >>> CHANGE RECIPIENT NAME BELOW <<<            ║
+                     ║  Replace "Friend" with the person's name        ║
+                     ║  e.g. "Ahmed", "Usman", "Fatima"               ║
+                     ╚══════════════════════════════════════════════════╝ -->
+                <h2 class="recipient-name" id="recipientName">Brothers and Sisters</h2>
+
+                <p class="wish-message">
+                    On this blessed day of <strong>Eid ul Adha</strong>, may Allah accept your sacrifices,
+                    forgive your sins, and shower His countless blessings upon you and your family.
+                    May this Eid bring you <strong>joy, peace, and prosperity</strong> that lasts throughout the year.
+                    <br><br>
+                    May the spirit of sacrifice and devotion of Prophet Ibrahim (AS)
+                    inspire us all to strengthen our faith and submit to Allah's will.
+                </p>
+            </div>
+        </section>
+
+        <div class="section-divider">
+            <div class="divider-line"></div>
+            <span class="divider-icon">&#10022;</span>
+            <div class="divider-line"></div>
+        </div>
+
+        <!-- ═══════════════════════════════════
+             QURANIC AYAT
+             ═══════════════════════════════════ -->
+        <section class="quran-section">
+            <p class="quran-heading reveal">Verses from the Holy Quran</p>
+
+            <div class="ayat-grid">
+
+                <!-- Ayat 1 — Surah As-Saffat 37:107 -->
+                <div class="ayat-card reveal">
+                    <div class="ayat-number">01</div>
+                    <p class="ayat-arabic">
+                        وَفَدَيْنَاهُ بِذِبْحٍ عَظِيمٍ
+                    </p>
+                    <p class="ayat-translation">
+                        "And We ransomed him with a great sacrifice."
+                    </p>
+                    <p class="ayat-reference">Surah As-Saffat &bull; 37:107</p>
+                </div>
+
+                <!-- Ayat 2 — Surah Al-Hajj 22:37 -->
+                <div class="ayat-card reveal">
+                    <div class="ayat-number">02</div>
+                    <p class="ayat-arabic">
+                        لَن يَنَالَ ٱللَّهَ لُحُومُهَا وَلَا دِمَآؤُهَا وَلَـٰكِن يَنَالُهُ ٱلتَّقْوَىٰ مِنكُمْ
+                    </p>
+                    <p class="ayat-translation">
+                        "It is neither their meat nor their blood that reaches Allah, but it is your piety that reaches Him."
+                    </p>
+                    <p class="ayat-reference">Surah Al-Hajj &bull; 22:37</p>
+                </div>
+
+                <!-- Ayat 3 — Surah Al-Kawthar 108:2 -->
+                <div class="ayat-card reveal">
+                    <div class="ayat-number">03</div>
+                    <p class="ayat-arabic">
+                        فَصَلِّ لِرَبِّكَ وَٱنْحَرْ
+                    </p>
+                    <p class="ayat-translation">
+                        "So pray to your Lord and sacrifice [to Him alone]."
+                    </p>
+                    <p class="ayat-reference">Surah Al-Kawthar &bull; 108:2</p>
+                </div>
+
+            </div>
+        </section>
+
+        <div class="section-divider">
+            <div class="divider-line"></div>
+            <span class="divider-icon">&#10022;</span>
+            <div class="divider-line"></div>
+        </div>
+
+        <!-- ═══════════════════════════════════
+             DUA
+             ═══════════════════════════════════ -->
+        <section class="dua-section">
+            <div class="dua-card reveal">
+                <p class="dua-label">A Dua for You</p>
+                <p class="dua-text">
+                    تَقَبَّلَ ٱللَّهُ مِنَّا وَمِنكُم
+                </p>
+                <p class="dua-meaning">"May Allah accept (good deeds) from us and from you."</p>
+            </div>
+        </section>
+
+        <!-- ═══════════════════════════════════
+             FOOTER / FROM
+             ═══════════════════════════════════ -->
+        <footer class="footer">
+            <p class="from-label">With love & prayers from</p>
+            <h3 class="sender-name">Ali Atif</h3>
+            <p class="footer-wish">Eid Mubarak <span>&#10022;</span> May Allah bless you always</p>
+        </footer>
+
+    </div>
+
+    <script>
+        // ── Generate Floating Particles ──
+        (function() {
+            const container = document.getElementById('particles');
+            const colors = [
+                'rgba(201,149,44,0.35)',
+                'rgba(245,216,130,0.3)',
+                'rgba(26,138,74,0.2)',
+                'rgba(212,240,224,0.4)'
+            ];
+            for (let i = 0; i < 18; i++) {
+                const p = document.createElement('div');
+                p.className = 'particle';
+                p.style.left = Math.random() * 100 + '%';
+                p.style.width = p.style.height = (3 + Math.random() * 8) + 'px';
+                p.style.background = colors[Math.floor(Math.random() * colors.length)];
+                p.style.setProperty('--dur', (6 + Math.random() * 10) + 's');
+                p.style.animationDelay = Math.random() * 10 + 's';
+                container.appendChild(p);
+            }
+        })();
+
+        // ── Scroll Reveal ──
+        const reveals = document.querySelectorAll('.reveal');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.15 });
+
+        reveals.forEach(el => observer.observe(el));
+
+        // ── URL Parameter Support ──
+        // You can also set the name via URL: index.html?name=Ahmed
+        (function() {
+            const params = new URLSearchParams(window.location.search);
+            const name = params.get('name');
+            if (name) {
+                document.getElementById('recipientName').textContent = decodeURIComponent(name);
+            }
+        })();
+    </script>
+
+</body>
+</html>
